@@ -103,6 +103,24 @@ Bluetooth и USB колонки переходят в спящий режим п
 
 Вариант с явным вызовом `mciSendStringW` не работает в PowerShell. `CharSet.Auto` корректно выбирает Unicode-версию функции.
 
+## Возможные проблемы
+
+### Хуки не срабатывают (нет звука)
+
+Наиболее вероятная причина — **PowerShell Execution Policy** запрещает запуск `.ps1` скриптов. Проверьте текущую политику:
+
+```powershell
+Get-ExecutionPolicy -List
+```
+
+Если `CurrentUser` установлен в `Restricted` или `Undefined`, разрешите запуск скриптов:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+> **Примечание.** Установщик (`install.ps1`) уже использует флаг `-ExecutionPolicy Bypass` в командах хуков, что должно обходить эту проблему. Но если вы настраивали хуки вручную с параметром `"shell": "powershell"`, скрипты будут подчиняться системной политике выполнения.
+
 ## Требования
 
 - Windows 10/11

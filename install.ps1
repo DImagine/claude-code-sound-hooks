@@ -51,27 +51,27 @@ $hooksPrefix = $targetDir
 $newHooks = @{
     UserPromptSubmit = @(
         @{ hooks = @(
-            @{ type = 'command'; command = "$hooksPrefix\hooks\save-time.ps1"; shell = 'powershell'; timeout = 5 }
+            @{ type = 'command'; command = "powershell -ExecutionPolicy Bypass -File `"$hooksPrefix\hooks\save-time.ps1`""; timeout = 5 }
         )}
     )
     Stop = @(
         @{ hooks = @(
-            @{ type = 'command'; command = "$hooksPrefix\hooks\play-stop.ps1"; shell = 'powershell'; timeout = 10 }
+            @{ type = 'command'; command = "powershell -ExecutionPolicy Bypass -File `"$hooksPrefix\hooks\play-stop.ps1`""; timeout = 10 }
         )}
     )
     PostToolUseFailure = @(
         @{ hooks = @(
-            @{ type = 'command'; command = "$hooksPrefix\hooks\play-error.ps1"; shell = 'powershell'; timeout = 10 }
+            @{ type = 'command'; command = "powershell -ExecutionPolicy Bypass -File `"$hooksPrefix\hooks\play-error.ps1`""; timeout = 10 }
         )}
     )
     PermissionRequest = @(
         @{ hooks = @(
-            @{ type = 'command'; command = "$hooksPrefix\hooks\play-wait.ps1"; shell = 'powershell'; timeout = 10 }
+            @{ type = 'command'; command = "powershell -ExecutionPolicy Bypass -File `"$hooksPrefix\hooks\play-wait.ps1`""; timeout = 10 }
         )}
     )
     Notification = @(
         @{ hooks = @(
-            @{ type = 'command'; command = "$hooksPrefix\hooks\play-wait.ps1"; shell = 'powershell'; timeout = 10 }
+            @{ type = 'command'; command = "powershell -ExecutionPolicy Bypass -File `"$hooksPrefix\hooks\play-wait.ps1`""; timeout = 10 }
         )}
     )
 }

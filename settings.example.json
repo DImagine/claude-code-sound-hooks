@@ -5,8 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/sounds/hooks/save-time.ps1",
-            "shell": "powershell",
+            "command": "powershell -ExecutionPolicy Bypass -File \"~/.claude/hooks/sounds/hooks/save-time.ps1\"",
             "timeout": 5
           }
         ]
@@ -17,8 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/sounds/hooks/play-stop.ps1",
-            "shell": "powershell",
+            "command": "powershell -ExecutionPolicy Bypass -File \"~/.claude/hooks/sounds/hooks/play-stop.ps1\"",
             "timeout": 10
           }
         ]
@@ -29,8 +27,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/sounds/hooks/play-error.ps1",
-            "shell": "powershell",
+            "command": "powershell -ExecutionPolicy Bypass -File \"~/.claude/hooks/sounds/hooks/play-error.ps1\"",
             "timeout": 10
           }
         ]
@@ -41,8 +38,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/sounds/hooks/play-wait.ps1",
-            "shell": "powershell",
+            "command": "powershell -ExecutionPolicy Bypass -File \"~/.claude/hooks/sounds/hooks/play-wait.ps1\"",
             "timeout": 10
           }
         ]
@@ -53,8 +49,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/sounds/hooks/play-wait.ps1",
-            "shell": "powershell",
+            "command": "powershell -ExecutionPolicy Bypass -File \"~/.claude/hooks/sounds/hooks/play-wait.ps1\"",
             "timeout": 10
           }
         ]

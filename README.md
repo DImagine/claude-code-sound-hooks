@@ -105,6 +105,24 @@ Bluetooth and USB speakers enter sleep mode when there's no audio stream. Playin
 
 Explicitly calling `mciSendStringW` doesn't work in PowerShell. `CharSet.Auto` correctly selects the Unicode version of the function.
 
+## Troubleshooting
+
+### Hooks don't fire (no sound)
+
+The most likely cause is **PowerShell Execution Policy** blocking `.ps1` scripts. Check the current policy:
+
+```powershell
+Get-ExecutionPolicy -List
+```
+
+If `CurrentUser` is set to `Restricted` or `Undefined`, allow script execution:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+> **Note.** The installer (`install.ps1`) already uses the `-ExecutionPolicy Bypass` flag in hook commands, which should work around this issue. However, if you configured hooks manually with `"shell": "powershell"`, the scripts will be subject to the system execution policy.
+
 ## Requirements
 
 - Windows 10/11
