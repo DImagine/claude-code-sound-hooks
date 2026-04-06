@@ -7,7 +7,8 @@
 # Hook event: Stop
 # Requires: "shell": "powershell" in the hook config.
 
-$soundsDir     = Join-Path $PSScriptRoot '..\sounds'
+# Sounds dir is the parent of the hooks dir
+$soundsDir     = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $timestampFile = Join-Path $soundsDir '.prompt_time'
 $soundFile     = Join-Path $soundsDir 'finished.wav'
 $silentFile    = Join-Path $soundsDir 'silent.wav'
@@ -28,7 +29,7 @@ if ($elapsed -ge $minSeconds) {
     if ($elapsed -ge $maxSeconds) {
         $volume = $maxVolume
     } else {
-        $ratio  = ($elapsed - $minSeconds) / ($maxSeconds - $minSeconds) # 0.0 .. 1.0
+        $ratio  = ($elapsed - $minSeconds) / ($maxSeconds - $minSeconds)  # 0.0 .. 1.0
         $volume = [int]($minVolume + $ratio * ($maxVolume - $minVolume))
     }
 

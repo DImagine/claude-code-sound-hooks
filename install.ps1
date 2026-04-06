@@ -44,32 +44,34 @@ Write-Host "Files copied." -ForegroundColor Green
 Write-Host ""
 Write-Host "Configuring hooks in $settingsFile ..." -ForegroundColor Cyan
 
-$hooksPrefix = $targetDir -replace '\\', '\\'
+# Use $targetDir directly — ConvertTo-Json handles backslash escaping automatically.
+# Do NOT pre-escape with -replace '\\','\\' as that causes double-escaping in the output JSON.
+$hooksPrefix = $targetDir
 
 $newHooks = @{
     UserPromptSubmit = @(
         @{ hooks = @(
-            @{ type = 'command'; command = "$hooksPrefix\\hooks\\save-time.ps1"; shell = 'powershell'; timeout = 5 }
+            @{ type = 'command'; command = "$hooksPrefix\hooks\save-time.ps1"; shell = 'powershell'; timeout = 5 }
         )}
     )
     Stop = @(
         @{ hooks = @(
-            @{ type = 'command'; command = "$hooksPrefix\\hooks\\play-stop.ps1"; shell = 'powershell'; timeout = 10 }
+            @{ type = 'command'; command = "$hooksPrefix\hooks\play-stop.ps1"; shell = 'powershell'; timeout = 10 }
         )}
     )
     PostToolUseFailure = @(
         @{ hooks = @(
-            @{ type = 'command'; command = "$hooksPrefix\\hooks\\play-error.ps1"; shell = 'powershell'; timeout = 10 }
+            @{ type = 'command'; command = "$hooksPrefix\hooks\play-error.ps1"; shell = 'powershell'; timeout = 10 }
         )}
     )
     PermissionRequest = @(
         @{ hooks = @(
-            @{ type = 'command'; command = "$hooksPrefix\\hooks\\play-wait.ps1"; shell = 'powershell'; timeout = 10 }
+            @{ type = 'command'; command = "$hooksPrefix\hooks\play-wait.ps1"; shell = 'powershell'; timeout = 10 }
         )}
     )
     Notification = @(
         @{ hooks = @(
-            @{ type = 'command'; command = "$hooksPrefix\\hooks\\play-wait.ps1"; shell = 'powershell'; timeout = 10 }
+            @{ type = 'command'; command = "$hooksPrefix\hooks\play-wait.ps1"; shell = 'powershell'; timeout = 10 }
         )}
     )
 }
@@ -91,7 +93,9 @@ foreach ($event in $newHooks.Keys) {
 }
 
 $json = $settings | ConvertTo-Json -Depth 10
-[System.IO.File]::WriteAllText($settingsFile, $json, [System.Text.Encoding]::UTF8)
+# Write UTF-8 without BOM — some tools (including Claude Code) may fail to parse BOM-prefixed JSON
+$utf8NoBom = New-Object System.Text.UTF8Encoding $false
+[System.IO.File]::WriteAllText($settingsFile, $json, $utf8NoBom)
 
 Write-Host "Hooks configured." -ForegroundColor Green
 Write-Host ""

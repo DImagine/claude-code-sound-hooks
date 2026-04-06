@@ -5,7 +5,8 @@
 # Hook events: PermissionRequest, Notification
 # Requires: "shell": "powershell" in the hook config.
 
-$soundsDir  = Join-Path $PSScriptRoot '..\sounds'
+# Sounds dir is the parent of the hooks dir
+$soundsDir  = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $soundFile  = Join-Path $soundsDir 'wait.wav'
 $silentFile = Join-Path $soundsDir 'silent.wav'
 $volume     = 300   # 30% (range 0..1000)
